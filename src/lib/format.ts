@@ -1,0 +1,77 @@
+/** Format a decimal price string or number for display (SYP). */
+export function formatPrice(
+  value: string | number | null | undefined,
+  currency = "SYP"
+): string {
+  const locale =
+    typeof document !== "undefined" && document.documentElement.lang === "en"
+      ? "en-US"
+      : "ar-SY";
+
+  let num = 0;
+  if (typeof value === "number") {
+    // Legacy minor-units (qirsh) from older mock data
+    num = value > 1000 && Number.isInteger(value) ? value / 100 : value;
+  } else if (typeof value === "string" && value.trim() !== "") {
+    num = parseFloat(value);
+  }
+
+  if (Number.isNaN(num)) num = 0;
+
+  const formatted = num.toLocaleString(locale, {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+
+  const label =
+    currency === "SYP"
+      ? locale === "en-US"
+        ? "SYP"
+        : "ل.س"
+      : currency;
+
+  return `${formatted} ${label}`;
+}
+
+/** Convert user input (e.g. 150 or "150.5") to API decimal string "150.00" */
+export function toPriceString(value: string | number): string {
+  const n = typeof value === "number" ? value : parseFloat(String(value).replace(",", "."));
+  if (Number.isNaN(n) || n < 0) return "0.00";
+  return n.toFixed(2);
+}
+
+export function formatDate(iso: string): string {
+  try {
+    const locale =
+      typeof document !== "undefined" && document.documentElement.lang === "en"
+        ? "en-US"
+        : "ar-SY";
+    return new Date(iso).toLocaleDateString(locale, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  } catch {
+    return iso;
+  }
+}
+
+export const REQUEST_STATUS_AR: Record<string, string> = {
+  SUBMITTED: "مُقدَّم",
+  UNDER_REVIEW: "قيد المراجعة",
+  NEEDS_INFO: "يحتاج معلومات",
+  QUOTED: "تم التسعير",
+  REJECTED: "مرفوض",
+};
+
+export const ORDER_STATUS_AR: Record<string, string> = {
+  PENDING_PAYMENT: "بانتظار الدفع",
+  CONFIRMED: "مؤكد",
+  IN_PROGRESS: "قيد التحضير",
+  READY_FOR_DELIVERY: "جاهز للتسليم",
+  SHIPPED: "تم الشحن",
+  DELIVERED: "تم التسليم",
+  CANCELLED: "ملغى",
+};

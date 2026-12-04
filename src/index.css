@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+
+/* PRINT IT typography */
+@font-face {
+  font-family: "Ruaq Arabic";
+  src: url("./assets/fonts/RuaqArabic-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ruaq Arabic";
+  src: url("./assets/fonts/RuaqArabic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ruaq Arabic";
+  src: url("./assets/fonts/RuaqArabic-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ruaq Arabic";
+  src: url("./assets/fonts/RuaqArabic-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ruaq Arabic";
+  src: url("./assets/fonts/RuaqArabic-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+
+body { font-family: 'Ruaq Arabic', sans-serif; }
+:root {
+  /* Print It Brand Colors */
+  /* Primary Purple: #3B1D55 | Accent Yellow: #FFCC09 | Neutral: #F2F4FA */
+
+  /* Native form controls, scrollbars and date pickers follow the theme */
+  color-scheme: light;
+
+  --background: #F2F4FA;
+  --foreground: #1a1225;
+
+  --card: #ffffff;
+  --card-foreground: #1a1225;
+
+  --popover: #ffffff;
+  --popover-foreground: #1a1225;
+
+  --primary: #3B1D55;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f0eaf5;
+  --secondary-foreground: #3B1D55;
+
+  --muted: #e8e4ef;
+  --muted-foreground: #6b5b7a;
+
+  --accent: #FFCC09;
+  --accent-foreground: #3B1D55;
+
+  --destructive: #e11d48;
+
+  --border: #ddd6e8;
+  --input: #ddd6e8;
+  --ring: #3B1D55;
+
+  --chart-1: #3B1D55;
+  --chart-2: #FFCC09;
+  --chart-3: #7c5c9e;
+  --chart-4: #f5d76e;
+  --chart-5: #5a3a7a;
+
+  --radius: 0.625rem;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1225;
+  --sidebar-primary: #3B1D55;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5f0fa;
+  --sidebar-accent-foreground: #3B1D55;
+  --sidebar-border: #e8e0f0;
+  --sidebar-ring: #3B1D55;
+
+  /* Logo */
+  --logo-main: #3B1D55;
+  --logo-accent: #FFCC05;
+
+  /* Status / pie palette */
+  --pie-1: #3B1D55;
+  --pie-2: #FFCC09;
+  --pie-3: #8B6AA8;
+  --pie-4: #B99ACD;
+  --pie-5: #D8C8E4;
+  --pie-6: #64748b;
+  --pie-7: #CBD5E1;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #1a0f2e;
+  --foreground: #f5f0fa;
+
+  --card: #2a1a40;
+  --card-foreground: #f5f0fa;
+
+  --popover: #2a1a40;
+  --popover-foreground: #f5f0fa;
+
+  --primary: #FFCC09;
+  --primary-foreground: #1a0f2e;
+
+  --secondary: #3B1D55;
+  --secondary-foreground: #f5f0fa;
+
+  --muted: #3a2a50;
+  --muted-foreground: #b8a8c8;
+
+  --accent: #FFCC09;
+  --accent-foreground: #1a0f2e;
+
+  --destructive: #f43f5e;
+
+  --border: #4a3a60;
+  --input: #4a3a60;
+  --ring: #FFCC09;
+
+  --chart-1: #FFCC09;
+  --chart-2: #c9a0e0;
+  --chart-3: #7c5c9e;
+  --chart-4: #f5d76e;
+  --chart-5: #5a3a7a;
+
+  --sidebar: #1a0f2e;
+  --sidebar-foreground: #f5f0fa;
+  --sidebar-primary: #FFCC09;
+  --sidebar-primary-foreground: #1a0f2e;
+  --sidebar-accent: #2a1a40;
+  --sidebar-accent-foreground: #f5f0fa;
+  --sidebar-border: #3a2a50;
+  --sidebar-ring: #FFCC09;
+
+  /* Logo: the dark purple would vanish on a dark surface */
+  --logo-main: #F5F0FA;
+  --logo-accent: #FFCC05;
+
+  /* Status / pie palette (lighter, readable on #2a1a40 cards) */
+  --pie-1: #FFCC09;
+  --pie-2: #C9A0E0;
+  --pie-3: #8B6AA8;
+  --pie-4: #E9D8F5;
+  --pie-5: #6d4f8c;
+  --pie-6: #94a3b8;
+  --pie-7: #64748b;
+}
+
+@theme inline {
+  --font-sans: "Panton_trail", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh; /* mobile browsers with collapsing toolbars */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+  }
+
+  /* Logo follows the theme */
+  .logo-main { fill: var(--logo-main); }
+  .logo-accent { fill: var(--logo-accent); }
+
+  /* Raw recharts elements (outside <ChartContainer>) follow the theme */
+  .recharts-cartesian-axis-tick-value { fill: var(--muted-foreground); }
+  .recharts-cartesian-grid line { stroke: var(--border); }
+
+  /* Respect users who ask the OS for less motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+
+
+html[lang="en"] body {
+  font-family: "Panton_trail", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+}
+html[lang="ar"] body {
+  font-family: "Ruaq Arabic", sans-serif;
+}
+
+/* PRINT IT brand pattern as the background of the entire site */
+body {
+  background-image: url("./assets/printit-pattern.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* Calm dashboard motion: quick page entrance, gentle hover feedback */
+@keyframes printit-page-enter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#root main {
+  animation: printit-page-enter 360ms cubic-bezier(.2,.7,.2,1) both;
+}
+[data-slot="card"] {
+  transition: box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+[data-slot="card"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgb(30 12 48 / 6%);
+}
+[data-slot="table-row"] {
+  transition: background-color 150ms ease;
+}
+[data-slot="sidebar-menu-button"],
+button {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: ease;
+}
+button:active:not(:disabled) {
+  transform: scale(.985);
+}
+@media (prefers-reduced-motion: reduce) {
+  #root main { animation: none; }
+  [data-slot="card"], [data-slot="sidebar-menu-button"], button { transition: none; }
+  [data-slot="card"]:hover, button:active:not(:disabled) { transform: none; }
+}
+
