@@ -1,0 +1,9 @@
+
+# Forward API requests to Render
+/api/* https://print-it-g3bv.onrender.com/api/:splat 200
+
+# Forward media requests to Render
+/media/* https://print-it-g3bv.onrender.com/media/:splat 200
+
+# React Router fallback
+/* /index.html 200
