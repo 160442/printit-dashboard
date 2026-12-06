@@ -287,12 +287,18 @@ html[lang="ar"] body {
 }
 
 /* PRINT IT brand pattern as the background of the entire site */
-body {
-  background-image: url("./assets/printit-pattern.svg");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("./assets/pattern-light.png") center / cover no-repeat;
+}
+
+.dark body::before {
+  background-image: url("./assets/pattern-dark.png");
+  opacity: 0.12;
 }
 
 /* Calm dashboard motion: quick page entrance, gentle hover feedback */
