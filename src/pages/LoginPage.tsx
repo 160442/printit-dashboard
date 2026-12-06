@@ -10,7 +10,7 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 import { loginSchema, type LoginFormValues } from "@/lib/schemas";
 
 const inputClass =
-  "h-12 w-full rounded-xl border-0 bg-white/90 px-4 text-start text-sm text-foreground outline-none transition-shadow " +
+  "h-12 w-full rounded-xl border border-border bg-secondary px-4 text-start text-sm text-foreground outline-none transition-shadow " +
   "placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-primary/40 " +
   "dark:bg-muted dark:text-foreground dark:placeholder:text-muted-foreground dark:focus-visible:ring-accent/60";
 
