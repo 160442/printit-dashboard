@@ -294,11 +294,18 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background: url("./assets/pattern-light.png") center / cover no-repeat;
+  opacity: 0.5;
 }
 
 .dark body::before {
   background-image: url("./assets/pattern-dark.png");
   opacity: 0.12;
+}
+
+/* Tables sit on a solid surface so the pattern never shows through rows/text */
+[data-slot="table-container"] {
+  background-color: var(--card);
+  border-radius: inherit;
 }
 
 /* Calm dashboard motion: quick page entrance, gentle hover feedback */

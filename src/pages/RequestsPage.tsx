@@ -80,7 +80,7 @@ export function RequestsPage() {
         </div>
 
         {isLoading && (
-          <div className="space-y-2 rounded-lg border p-4">
+          <div className="space-y-2 rounded-lg border bg-card p-4">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="h-12 animate-pulse rounded-md bg-muted" />
             ))}
